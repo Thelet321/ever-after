@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>ניהול מוזיקה</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body{width:1280px; margin:0;}
+  .tabs{display:flex; gap:22px; border-bottom:1px solid #eee2dc; margin-bottom:16px;}
+  .tabs div{padding-bottom:10px; font-size:14px; color:var(--ink-soft);}
+  .tabs div.active{color:var(--rose-dark); font-weight:600; border-bottom:2.5px solid var(--rose);}
+  .song{display:flex; align-items:center; justify-content:space-between; padding:11px 14px; border-bottom:1px solid #f3eae5;}
+  .song .meta{font-size:13.5px;}
+  .song .meta b{display:block;}
+  .song .meta span{color:var(--ink-soft); font-size:12px;}
+  .actions{display:flex; gap:6px;}
+</style>
+</head>
+<body>
+<div class="screen-label">ניהול מוזיקה — שירים מוצעים ע"י אורחים + פלייליסט</div>
+<div class="topbar">
+  <div class="brand">💍 The Ever After</div>
+  <div style="display:flex; align-items:center; gap:14px;"><span class="pill muted">14.05.2027 · עוד 48 ימים</span><div class="avatar">תא</div></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a>🏠 ראשי</a>
+    <a>👥 מוזמנים</a>
+    <a>🪑 סידורי הושבה</a>
+    <a class="active">🎵 מוזיקה</a>
+    <a>🤝 ספקים</a>
+    <a>💰 תקציב וקניות</a>
+    <a>🎨 עיצובים</a>
+  </div>
+  <div class="main">
+    <h2 style="font-size:19px; margin-bottom:14px;">מוזיקה</h2>
+    <div class="tabs">
+      <div class="active">הצעות אורחים (12 ממתינות)</div>
+      <div>פלייליסט סופי</div>
+    </div>
+    <div class="card" style="padding:4px 14px;">
+      <div class="song">
+        <div class="meta"><b>Uptown Funk</b><span>הוצע ע"י נועה כהן · ריקודים</span></div>
+        <div class="actions"><button class="btn small" style="background:var(--ok);">✓ אישור</button><button class="btn small outline">✕ דחייה</button></div>
+      </div>
+      <div class="song">
+        <div class="meta"><b>Perfect — Ed Sheeran</b><span>הוצע ע"י דני לוי · ריקוד ראשון</span></div>
+        <div class="actions"><button class="btn small" style="background:var(--ok);">✓ אישור</button><button class="btn small outline">✕ דחייה</button></div>
+      </div>
+      <div class="song">
+        <div class="meta"><b>עוד תעלי — עברי לידר</b><span>הוצע ע"י שירה ולדמן · סעודה</span></div>
+        <div class="actions"><button class="btn small" style="background:var(--ok);">✓ אישור</button><button class="btn small outline">✕ דחייה</button></div>
+      </div>
+      <div class="song">
+        <div class="meta"><b>I Wanna Dance with Somebody</b><span>הוצע ע"י משפחת אברהם · ריקודים</span></div>
+        <div class="actions"><span class="pill ok">אושר ✓</span></div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+      <button class="btn gold">+ הוספת שיר ידנית</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

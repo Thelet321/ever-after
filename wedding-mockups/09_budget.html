@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>קניות ותקציב</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body{width:1280px; margin:0;}
+  .donut{
+    width:150px; height:150px; border-radius:50%; margin:10px auto;
+    background:conic-gradient(var(--rose) 0% 42%, var(--gold) 42% 60%, var(--ok) 60% 76%, #e3d6d0 76% 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .donut span{width:95px; height:95px; background:#fff; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:12px; color:var(--ink-soft);}
+  .donut span b{font-size:15px; color:var(--ink); font-family:'Heebo';}
+  .legend div{display:flex; align-items:center; gap:7px; font-size:12.5px; margin-bottom:6px;}
+  .dotc{width:9px; height:9px; border-radius:50%; display:inline-block;}
+  .alert{background:#fbead9; border-right:3px solid var(--warn); padding:10px 14px; border-radius:10px; font-size:12.5px; color:#8a5a22; margin-bottom:14px;}
+</style>
+</head>
+<body>
+<div class="screen-label">קניות ותקציב — עלות משוערת מול בפועל + חלוקה לקטגוריות</div>
+<div class="topbar">
+  <div class="brand">💍 The Ever After</div>
+  <div style="display:flex; align-items:center; gap:14px;"><span class="pill muted">14.05.2027 · עוד 48 ימים</span><div class="avatar">תא</div></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a>🏠 ראשי</a>
+    <a>👥 מוזמנים</a>
+    <a>🪑 סידורי הושבה</a>
+    <a>🎵 מוזיקה</a>
+    <a>🤝 ספקים</a>
+    <a class="active">💰 תקציב וקניות</a>
+    <a>🎨 עיצובים</a>
+  </div>
+  <div class="main" style="display:flex; gap:22px;">
+    <div style="flex:2;">
+      <h2 style="font-size:19px; margin-bottom:14px;">רשימת קניות</h2>
+      <div class="alert">⚠ חריגה מהתקציב בקטגוריית "עיצוב" ב-₪1,200</div>
+      <div class="card" style="padding:0;">
+        <table>
+          <tr><th>פריט</th><th>קטגוריה</th><th>משוער</th><th>בפועל</th><th>סטטוס</th></tr>
+          <tr><td>זרי כלה</td><td>עיצוב</td><td>₪800</td><td>₪950</td><td><span class="pill ok">נרכש</span></td></tr>
+          <tr><td>נרות שולחן</td><td>עיצוב</td><td>₪400</td><td>₪650</td><td><span class="pill ok">נרכש</span></td></tr>
+          <tr><td>מתנות לאורחים</td><td>כללי</td><td>₪1,500</td><td>—</td><td><span class="pill warn">בתכנון</span></td></tr>
+          <tr><td>שמלת כלה</td><td>לבוש</td><td>₪6,000</td><td>₪6,200</td><td><span class="pill ok">נרכש</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:6px;">התפלגות תקציב</h3>
+        <div class="donut"><span><b>₪64,200</b>מתוך ₪90,000</span></div>
+        <div class="legend">
+          <div><span class="dotc" style="background:var(--rose);"></span>אולם וקייטרינג — 42%</div>
+          <div><span class="dotc" style="background:var(--gold);"></span>צילום — 18%</div>
+          <div><span class="dotc" style="background:var(--ok);"></span>לבוש — 16%</div>
+          <div><span class="dotc" style="background:#e3d6d0;"></span>אחר — 24%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

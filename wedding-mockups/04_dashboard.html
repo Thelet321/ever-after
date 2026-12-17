@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body{width:1280px; margin:0;}
+  .stat{padding:18px;}
+  .stat .lbl{font-size:12.5px; color:var(--ink-soft); margin-bottom:8px;}
+  .stat .val{font-size:24px; font-weight:700; color:var(--ink);}
+  .stat .sub{font-size:12px; color:var(--ok); margin-top:4px;}
+  .bar-bg{height:8px; background:#f3eae5; border-radius:6px; margin-top:10px;}
+  .bar-fg{height:8px; background:var(--rose); border-radius:6px;}
+  .task{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #f3eae5; font-size:13.5px;}
+  .task .dot{width:9px; height:9px; border-radius:50%;}
+</style>
+</head>
+<body>
+<div class="screen-label">Dashboard ראשי לניהול</div>
+<div class="topbar">
+  <div class="brand">💍 The Ever After</div>
+  <div style="display:flex; align-items:center; gap:14px;">
+    <span class="pill muted">14.05.2027 · עוד 48 ימים</span>
+    <div class="avatar">תא</div>
+  </div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a class="active">🏠 ראשי</a>
+    <a>👥 מוזמנים</a>
+    <a>🪑 סידורי הושבה</a>
+    <a>🎵 מוזיקה</a>
+    <a>🤝 ספקים</a>
+    <a>💰 תקציב וקניות</a>
+    <a>🎨 עיצובים</a>
+  </div>
+  <div class="main">
+    <h2 style="margin-bottom:18px;">שלום תכלת, כך נראה המצב שלכם</h2>
+    <div class="grid g4" style="margin-bottom:18px;">
+      <div class="card stat"><div class="lbl">אישרו הגעה</div><div class="val">86 / 140</div><div class="sub">▲ 12 מהשבוע שעבר</div></div>
+      <div class="card stat"><div class="lbl">תקציב שנוצל</div><div class="val">₪64,200</div><div class="bar-bg"><div class="bar-fg" style="width:71%;"></div></div></div>
+      <div class="card stat"><div class="lbl">ספקים סגורים</div><div class="val">7 / 9</div><div class="sub">נותר: תאורה, בר</div></div>
+      <div class="card stat"><div class="lbl">שירים שהוצעו</div><div class="val">38</div><div class="sub">12 ממתינים לאישור</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="font-size:16px; margin-bottom:12px;">משימות קרובות</h3>
+        <div class="task"><div class="dot" style="background:var(--danger);"></div>תשלום מקדמה לצלם — עד 20.03</div>
+        <div class="task"><div class="dot" style="background:var(--warn);"></div>סגירת סידורי הושבה סופיים</div>
+        <div class="task"><div class="dot" style="background:var(--ok);"></div>אישור תפריט עם הקייטרינג</div>
+        <div class="task"><div class="dot" style="background:var(--warn);"></div>מעקב אחרי 54 אורחים שטרם אישרו</div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px; margin-bottom:12px;">התפלגות תקציב</h3>
+        <table>
+          <tr><td>אולם וקייטרינג</td><td style="text-align:left;">₪38,000</td></tr>
+          <tr><td>צילום ווידאו</td><td style="text-align:left;">₪12,500</td></tr>
+          <tr><td>DJ ותאורה</td><td style="text-align:left;">₪7,200</td></tr>
+          <tr><td>שמלה וחליפה</td><td style="text-align:left;">₪6,500</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

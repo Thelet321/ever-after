@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>כניסת ניהול</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body{min-height:100vh; display:flex; align-items:center; justify-content:center; width:1280px; margin:0;}
+  .wrap{display:flex; width:900px; border-radius:22px; overflow:hidden; box-shadow:var(--shadow);}
+  .side{flex:1; background:linear-gradient(160deg,var(--rose) 0%, var(--rose-dark) 100%); color:#fff; padding:50px; display:flex; flex-direction:column; justify-content:center;}
+  .side h1{color:#fff; font-size:30px; margin-bottom:14px;}
+  .side p{color:#f6e4e4; font-size:14px; line-height:1.8;}
+  .form{flex:1; background:#fff; padding:50px;}
+  .form h2{font-size:22px; margin-bottom:4px; color:var(--ink);}
+  .form .sub{color:var(--ink-soft); font-size:13px; margin-bottom:26px;}
+  .field{margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div class="screen-label">כניסת ניהול — התחברות בני הזוג/מארגנים</div>
+<div class="wrap">
+  <div class="side">
+    <div style="font-size:30px;">💍</div>
+    <h1>The Ever After</h1>
+    <p>כל ניהול החתונה שלכם — מוזמנים, הושבה, ספקים, תקציב ומוזיקה — במקום אחד.</p>
+  </div>
+  <div class="form">
+    <h2>ברוכים השבים</h2>
+    <div class="sub">התחברות לניהול האירוע</div>
+    <div class="field">
+      <label>אימייל</label>
+      <input value="tchelet@weddingmail.com">
+    </div>
+    <div class="field">
+      <label>סיסמה</label>
+      <input type="password" value="••••••••">
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:22px; font-size:12.5px; color:var(--ink-soft);">
+      <span>☐ זכור אותי</span>
+      <span style="color:var(--rose-dark);">שכחתי סיסמה</span>
+    </div>
+    <button class="btn" style="width:100%;justify-content:center;padding:12px;">כניסה</button>
+    <div style="text-align:center; margin-top:18px; font-size:12.5px; color:var(--ink-soft);">אין לכם חשבון? <span style="color:var(--rose-dark); font-weight:600;">צרו אירוע חדש</span></div>
+  </div>
+</div>
+</body>
+</html>

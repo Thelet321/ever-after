@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>כניסת אורחים</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body{display:flex; justify-content:center;}
+  .phone{width:375px; min-height:812px; background:var(--cream); padding:28px 22px;}
+  h2{color:var(--rose-dark); font-size:20px; margin-bottom:4px;}
+  .sub{color:var(--ink-soft); font-size:13px; margin-bottom:20px;}
+  .field{margin-bottom:14px;}
+  .seg{display:flex; gap:8px; margin-bottom:14px;}
+  .seg div{flex:1; text-align:center; padding:10px; border-radius:10px; border:1.5px solid #eee2dc; font-size:13.5px; color:var(--ink-soft);}
+  .seg div.sel{border-color:var(--rose); color:var(--rose-dark); background:#fdf1ec; font-weight:600;}
+  .stepper{display:flex; align-items:center; justify-content:space-between; border:1px solid #e3d6d0; border-radius:10px; padding:8px 14px;}
+  .stepper button{width:28px; height:28px; border-radius:50%; border:1px solid var(--rose); background:#fff; color:var(--rose-dark); font-size:15px;}
+  .song-box{border:1.5px dashed #e3d6d0; border-radius:12px; padding:14px; margin-top:6px; background:#fff;}
+</style>
+</head>
+<body>
+<div class="screen-label">כניסת אורחים — אישור הגעה + הצעת שיר (מובייל)</div>
+<div class="phone">
+  <h2>כמה טוב שבאתם 💛</h2>
+  <div class="sub">תכלת ואיתי · 14.05.2027</div>
+
+  <div class="field">
+    <label>האם תגיעו לחתונה?</label>
+    <div class="seg">
+      <div class="sel">מגיע/ה 🎉</div>
+      <div>לא מגיע/ה</div>
+      <div>אולי</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>מספר מלווים (כולל אתכם)</label>
+    <div class="stepper">
+      <button>+</button>
+      <span style="font-weight:600;">2</span>
+      <button>−</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>שם מלא</label>
+    <input value="נועה כהן">
+  </div>
+  <div class="field">
+    <label>טלפון</label>
+    <input value="050-1234567">
+  </div>
+
+  <div class="field">
+    <label>רוצים שנשמיע שיר במיוחד? 🎵</label>
+    <div class="song-box">
+      <input placeholder="שם השיר" style="margin-bottom:8px;">
+      <input placeholder="אמן/ית">
+    </div>
+  </div>
+
+  <button class="btn" style="width:100%;justify-content:center;padding:13px;margin-top:18px;">שליחת אישור הגעה</button>
+</div>
+</body>
+</html>

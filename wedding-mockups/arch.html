@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>Architecture</title>
+<style>body{margin:0; background:#fff; font-family:'Heebo','Segoe UI',sans-serif;}</style>
+</head>
+<body>
+<svg width="1200" height="760" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#8a6a6a"/>
+    </marker>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#8a6a6a"/>
+    </marker>
+  </defs>
+
+  <!-- Layer labels on the right (RTL: flow goes right to left) -->
+  <text x="1150" y="90" text-anchor="end" font-size="13" fill="#9a8a8a" font-weight="600">לקוח (Client)</text>
+  <text x="820" y="90" text-anchor="end" font-size="13" fill="#9a8a8a" font-weight="600">שרת — Spring Boot</text>
+  <text x="170" y="90" text-anchor="end" font-size="13" fill="#9a8a8a" font-weight="600">נתונים</text>
+
+  <!-- Client box -->
+  <rect x="950" y="110" width="220" height="420" rx="14" fill="#fdf1ec" stroke="#c98b8b" stroke-width="1.8"/>
+  <text x="1060" y="145" text-anchor="middle" font-size="15" font-weight="700" fill="#a8676b">React (SPA)</text>
+  <rect x="975" y="170" width="170" height="54" rx="8" fill="#fff" stroke="#c98b8b"/>
+  <text x="1060" y="202" text-anchor="middle" font-size="12.5" fill="#3a2e2e">מסכי אורחים</text>
+  <rect x="975" y="240" width="170" height="54" rx="8" fill="#fff" stroke="#c98b8b"/>
+  <text x="1060" y="272" text-anchor="middle" font-size="12.5" fill="#3a2e2e">מסכי ניהול</text>
+  <rect x="975" y="310" width="170" height="54" rx="8" fill="#fff" stroke="#c98b8b"/>
+  <text x="1060" y="342" text-anchor="middle" font-size="12.5" fill="#3a2e2e">קריאות REST (fetch)</text>
+  <text x="1060" y="400" text-anchor="middle" font-size="11.5" fill="#9a8a8a">דפדפן · ללא התקנה</text>
+
+  <!-- arrow client -> server -->
+  <line x1="950" y1="320" x2="800" y2="320" stroke="#8a6a6a" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="875" y="310" text-anchor="middle" font-size="11" fill="#8a6a6a">JSON / HTTPS</text>
+
+  <!-- Server box -->
+  <rect x="330" y="110" width="470" height="420" rx="14" fill="#f3e9e3" stroke="#a8676b" stroke-width="2"/>
+  <text x="565" y="145" text-anchor="middle" font-size="15" font-weight="700" fill="#a8676b">Spring Boot</text>
+
+  <rect x="620" y="170" width="160" height="80" rx="8" fill="#fff" stroke="#a8676b"/>
+  <text x="700" y="196" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3a2e2e">Controllers</text>
+  <text x="700" y="213" text-anchor="middle" font-size="11" fill="#7a6a6a">REST endpoints</text>
+  <text x="700" y="230" text-anchor="middle" font-size="11" fill="#7a6a6a">Spring Security</text>
+
+  <rect x="430" y="170" width="160" height="80" rx="8" fill="#fff" stroke="#a8676b"/>
+  <text x="510" y="196" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3a2e2e">Services</text>
+  <text x="510" y="213" text-anchor="middle" font-size="11" fill="#7a6a6a">GuestService</text>
+  <text x="510" y="230" text-anchor="middle" font-size="11" fill="#7a6a6a">SeatingService ...</text>
+
+  <rect x="350" y="300" width="420" height="80" rx="8" fill="#fff" stroke="#a8676b"/>
+  <text x="560" y="326" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3a2e2e">Repositories (Spring Data JPA)</text>
+  <text x="560" y="345" text-anchor="middle" font-size="11" fill="#7a6a6a">GuestRepository, VendorRepository, SeatingRepository ...</text>
+  <text x="560" y="362" text-anchor="middle" font-size="11" fill="#7a6a6a">optimistic locking (@Version)</text>
+
+  <line x1="700" y1="250" x2="700" y2="300" stroke="#c7a79f" stroke-width="1.6"/>
+  <line x1="510" y1="250" x2="510" y2="300" stroke="#c7a79f" stroke-width="1.6"/>
+
+  <rect x="350" y="420" width="420" height="80" rx="8" fill="#fff" stroke="#a8676b" stroke-dasharray="4 3"/>
+  <text x="560" y="446" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3a2e2e">Exception Handling</text>
+  <text x="560" y="465" text-anchor="middle" font-size="11" fill="#7a6a6a">@ControllerAdvice — חריגות הושבה / תקציב / אימות</text>
+  <text x="560" y="482" text-anchor="middle" font-size="11" fill="#7a6a6a">embedded Tomcat — thread per request</text>
+
+  <!-- arrow server -> db -->
+  <line x1="330" y1="340" x2="190" y2="340" stroke="#8a6a6a" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="260" y="330" text-anchor="middle" font-size="11" fill="#8a6a6a">JDBC</text>
+
+  <!-- DB box -->
+  <rect x="20" y="230" width="170" height="130" rx="14" fill="#fff3e9" stroke="#c9a86a" stroke-width="1.8"/>
+  <rect x="45" y="258" width="120" height="82" fill="#fff" stroke="#c9a86a" stroke-width="1.6"/>
+  <ellipse cx="105" cy="340" rx="60" ry="14" fill="#fff" stroke="#c9a86a" stroke-width="1.6"/>
+  <ellipse cx="105" cy="258" rx="60" ry="14" fill="#fff" stroke="#c9a86a" stroke-width="1.6"/>
+  <text x="105" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#8a6a2a">MySQL</text>
+  <text x="105" y="300" text-anchor="middle" font-size="11" fill="#7a6a6a">9 טבלאות</text>
+  <text x="105" y="318" text-anchor="middle" font-size="11" fill="#7a6a6a">סעיף 5</text>
+
+  <!-- arrow from business logic down to messaging layer -->
+  <line x1="560" y1="500" x2="560" y2="560" stroke="#8a6a6a" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Messaging box (JMS) -->
+  <rect x="330" y="560" width="420" height="90" rx="8" fill="#fff" stroke="#a8676b" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="560" y="586" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3a2e2e">תור הודעות אסינכרוני (JMS)</text>
+  <text x="560" y="605" text-anchor="middle" font-size="11" fill="#7a6a6a">Producer — Services מפרסם הודעה בעת אישור הגעה</text>
+  <text x="560" y="622" text-anchor="middle" font-size="11" fill="#7a6a6a">Listener — צורך את ההודעה ושולח התראה</text>
+  <text x="560" y="639" text-anchor="middle" font-size="10.5" fill="#9a8a8a">embedded ActiveMQ — רץ בתוך תהליך ה-Spring Boot</text>
+
+  <!-- arrow from messaging box to notification box -->
+  <line x1="750" y1="605" x2="945" y2="605" stroke="#8a6a6a" stroke-width="2" marker-end="url(#ar2)"/>
+
+  <!-- Notification box -->
+  <rect x="950" y="575" width="200" height="60" rx="8" fill="#fdf1ec" stroke="#c98b8b" stroke-width="1.6"/>
+  <text x="1050" y="600" text-anchor="middle" font-size="12" font-weight="600" fill="#a8676b">התראה לבני הזוג</text>
+  <text x="1050" y="618" text-anchor="middle" font-size="10.5" fill="#9a8a8a">Email / Push</text>
+
+</svg>
+</body>
+</html>

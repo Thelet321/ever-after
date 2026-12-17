@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>מסך הזמנה</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body{display:flex; justify-content:center;}
+  .phone{width:375px; min-height:812px; background:linear-gradient(180deg,#fdf1ec 0%, var(--cream) 40%); position:relative; overflow:hidden;}
+  .hero{text-align:center; padding:70px 30px 20px;}
+  .ring{font-size:34px; margin-bottom:10px;}
+  .names{font-size:30px; color:var(--rose-dark); line-height:1.3;}
+  .amp{color:var(--gold); font-size:22px; display:block; margin:4px 0;}
+  .date-card{
+    margin:26px 24px; background:#fff; border-radius:18px; box-shadow:var(--shadow);
+    padding:22px; text-align:center;
+  }
+  .date-card .big{font-size:22px; font-weight:700; color:var(--ink);}
+  .date-card .small{color:var(--ink-soft); font-size:13.5px; margin-top:4px;}
+  .count{display:flex; justify-content:center; gap:14px; margin-top:16px;}
+  .count div{text-align:center;}
+  .count b{font-size:20px; color:var(--rose-dark); display:block;}
+  .count span{font-size:11px; color:var(--ink-soft);}
+  .venue{margin:0 24px; text-align:center; color:var(--ink-soft); font-size:13.5px; line-height:1.7;}
+  .cta{position:absolute; bottom:28px; left:24px; right:24px;}
+  .cta .btn{width:100%; justify-content:center; padding:14px; font-size:15px;}
+</style>
+</head>
+<body>
+<div class="screen-label">מסך הזמנה — דף נחיתה (מובייל)</div>
+<div class="phone">
+  <div class="hero">
+    <div class="ring">💍</div>
+    <div class="names">תכלת<span class="amp">&amp;</span>איתי</div>
+  </div>
+  <div class="date-card">
+    <div class="big">יום חמישי, 14 במאי 2027</div>
+    <div class="small">אולמי "הגן הנסתר", ראשון לציון</div>
+    <div class="count">
+      <div><b>048</b><span>ימים</span></div>
+      <div><b>11</b><span>שעות</span></div>
+      <div><b>26</b><span>דקות</span></div>
+    </div>
+  </div>
+  <p class="venue">קבלת פנים 19:30 · חופה 20:30<br>נשמח לראותכם חוגגים איתנו!</p>
+  <div class="cta">
+    <button class="btn" style="width:100%;justify-content:center;padding:14px;font-size:15px;">אישור הגעה →</button>
+  </div>
+</div>
+</body>
+</html>

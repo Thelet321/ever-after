@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>ERD</title>
+<style>
+  body{margin:0; background:#fff; font-family:'Heebo','Segoe UI',sans-serif;}
+</style>
+</head>
+<body>
+<svg width="1300" height="700" viewBox="0 0 1300 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#b98d8d"/>
+    </marker>
+  </defs>
+
+  <!-- connectors (drawn first, under boxes) -->
+  <g stroke="#cbb3ad" stroke-width="1.6" fill="none">
+    <path d="M220,95 L520,95"/>
+    <path d="M620,190 L620,260 L120,260 L120,320"/>
+    <path d="M640,190 L640,260 L355,260 L355,320"/>
+    <path d="M660,190 L660,320"/>
+    <path d="M690,190 L690,260 L845,260 L845,320"/>
+    <path d="M710,190 L710,260 L1095,260 L1095,320"/>
+    <path d="M660,260 L610,260 L610,560"/>
+    <path d="M120,470 L120,520 L250,520 L250,560"/>
+    <path d="M355,430 L355,520 L250,520"/>
+    <path d="M120,470 L120,560"/>
+    <path d="M190,400 L610,560"/>
+  </g>
+
+  <!-- relation labels -->
+  <g font-size="12" fill="#a8676b" font-weight="600">
+    <text x="230" y="90">1</text>
+    <text x="505" y="90">N</text>
+    <text x="625" y="300">N</text>
+    <text x="360" y="300">N</text>
+    <text x="665" y="300">N</text>
+    <text x="850" y="300">N</text>
+    <text x="1100" y="300">N</text>
+    <text x="128" y="500">1</text>
+    <text x="255" y="548">N</text>
+    <text x="128" y="590">1</text>
+    <text x="580" y="548">N</text>
+  </g>
+
+  <!-- Users -->
+  <g>
+    <rect x="20" y="40" width="200" height="110" rx="10" fill="#fff" stroke="#c98b8b" stroke-width="1.6"/>
+    <rect x="20" y="40" width="200" height="28" rx="10" fill="#c98b8b"/>
+    <text x="120" y="59" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Users</text>
+    <text x="30" y="86" font-size="11.5" fill="#3a2e2e">id (PK)</text>
+    <text x="30" y="103" font-size="11.5" fill="#3a2e2e">name, email</text>
+    <text x="30" y="120" font-size="11.5" fill="#3a2e2e">password, role</text>
+  </g>
+
+  <!-- WeddingEvent (hub) -->
+  <g>
+    <rect x="520" y="40" width="240" height="150" rx="10" fill="#fff" stroke="#a8676b" stroke-width="2.2"/>
+    <rect x="520" y="40" width="240" height="28" rx="10" fill="#a8676b"/>
+    <text x="640" y="59" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">WeddingEvent</text>
+    <text x="530" y="86" font-size="11.5" fill="#3a2e2e">id (PK)</text>
+    <text x="530" y="103" font-size="11.5" fill="#3a2e2e">date, venue</text>
+    <text x="530" y="120" font-size="11.5" fill="#3a2e2e">invitation_text</text>
+    <text x="530" y="137" font-size="11.5" fill="#3a2e2e">owner_user_id (FK)</text>
+    <text x="530" y="154" font-size="11.5" fill="#3a2e2e">budget_total</text>
+  </g>
+
+  <!-- Guests -->
+  <g>
+    <rect x="20" y="320" width="200" height="150" rx="10" fill="#fff" stroke="#c98b8b" stroke-width="1.6"/>
+    <rect x="20" y="320" width="200" height="28" rx="10" fill="#c98b8b"/>
+    <text x="120" y="339" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Guests</text>
+    <text x="30" y="366" font-size="11.5" fill="#3a2e2e">id (PK)</text>
+    <text x="30" y="383" font-size="11.5" fill="#3a2e2e">event_id (FK)</text>
+    <text x="30" y="400" font-size="11.5" fill="#3a2e2e">first_name, last_name</text>
+    <text x="30" y="417" font-size="11.5" fill="#3a2e2e">phone, side</text>
+    <text x="30" y="434" font-size="11.5" fill="#3a2e2e">rsvp_status, plus_ones</text>
+  </g>
+
+  <!-- Tables -->
+  <g>
+    <rect x="260" y="320" width="190" height="110" rx="10" fill="#fff" stroke="#c98b8b" stroke-width="1.6"/>
+    <rect x="260" y="320" width="190" height="28" rx="10" fill="#c98b8b"/>
+    <text x="355" y="339" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Tables</text>
+    <text x="270" y="366" font-size="11.5" fill="#3a2e2e">id (PK)</text>
+    <text x="270" y="383" font-size="11.5" fill="#3a2e2e">event_id (FK)</text>
+    <text x="270" y="400" font-size="11.5" fill="#3a2e2e">name, capacity</text>
+  </g>
+
+  <!-- Vendors -->
+  <g>
+    <rect x="500" y="320" width="200" height="130" rx="10" fill="#fff" stroke="#c98b8b" stroke-width="1.6"/>
+    <rect x="500" y="320" width="200" height="28" rx="10" fill="#c98b8b"/>
+    <text x="600" y="339" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Vendors</text>
+    <text x="510" y="366" font-size="11.5" fill="#3a2e2e">id (PK)</text>
+    <text x="510" y="383" font-size="11.5" fill="#3a2e2e">event_id (FK)</text>
+    <text x="510" y="400" font-size="11.5" fill="#3a2e2e">category, name, phone</text>
+    <text x="510" y="417" font-size="11.5" fill="#3a2e2e">status, price</text>
+  </g>
+
+  <!-- ShoppingItems -->
+  <g>
+    <rect x="740" y="320" width="220" height="140" rx="10" fill="#fff" stroke="#c98b8b" stroke-width="1.6"/>
+    <rect x="740" y="320" width="220" height="28" rx="10" fill="#c98b8b"/>
+    <text x="850" y="339" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">ShoppingItems</text>
+    <text x="750" y="366" font-size="11.5" fill="#3a2e2e">id (PK)</text>
+    <text x="750" y="383" font-size="11.5" fill="#3a2e2e">event_id (FK)</text>
+    <text x="750" y="400" font-size="11.5" fill="#3a2e2e">category, name</text>
+    <text x="750" y="417" font-size="11.5" fill="#3a2e2e">estimated_cost, actual_cost</text>
+    <text x="750" y="434" font-size="11.5" fill="#3a2e2e">purchased</text>
+  </g>
+
+  <!-- DesignIdeas -->
+  <g>
+    <rect x="1000" y="320" width="200" height="110" rx="10" fill="#fff" stroke="#c98b8b" stroke-width="1.6"/>
+    <rect x="1000" y="320" width="200" height="28" rx="10" fill="#c98b8b"/>
+    <text x="1100" y="339" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">DesignIdeas</text>
+    <text x="1010" y="366" font-size="11.5" fill="#3a2e2e">id (PK)</text>
+    <text x="1010" y="383" font-size="11.5" fill="#3a2e2e">event_id (FK)</text>
+    <text x="1010" y="400" font-size="11.5" fill="#3a2e2e">category, title, notes</text>
+  </g>
+
+  <!-- SeatingAssignments -->
+  <g>
+    <rect x="140" y="560" width="220" height="90" rx="10" fill="#fff" stroke="#c9a86a" stroke-width="1.6"/>
+    <rect x="140" y="560" width="220" height="26" rx="10" fill="#c9a86a"/>
+    <text x="250" y="578" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">SeatingAssignments</text>
+    <text x="150" y="604" font-size="11" fill="#3a2e2e">guest_id (FK), table_id (FK)</text>
+    <text x="150" y="620" font-size="11" fill="#3a2e2e">seat_number</text>
+  </g>
+
+  <!-- SongRequests -->
+  <g>
+    <rect x="500" y="560" width="220" height="110" rx="10" fill="#fff" stroke="#c9a86a" stroke-width="1.6"/>
+    <rect x="500" y="560" width="220" height="26" rx="10" fill="#c9a86a"/>
+    <text x="610" y="578" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">SongRequests</text>
+    <text x="510" y="604" font-size="11" fill="#3a2e2e">id (PK)</text>
+    <text x="510" y="620" font-size="11" fill="#3a2e2e">event_id (FK), guest_id (FK)</text>
+    <text x="510" y="636" font-size="11" fill="#3a2e2e">title, artist, status</text>
+  </g>
+
+</svg>
+</body>
+</html>
