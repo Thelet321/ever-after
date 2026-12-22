@@ -2,7 +2,9 @@ package com.theeverafter.service;
 
 import com.theeverafter.exception.BusinessException;
 import com.theeverafter.model.SeatingAssignment;
+import com.theeverafter.model.WeddingTable;
 import com.theeverafter.repository.SeatingAssignmentRepository;
+import com.theeverafter.repository.WeddingTableRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,15 +13,20 @@ import java.util.List;
 public class SeatingAssignmentService {
 
     private final SeatingAssignmentRepository seatingAssignmentRepository;
+    private final WeddingTableRepository weddingTableRepository;
 
-    public SeatingAssignmentService(SeatingAssignmentRepository seatingAssignmentRepository) {
+    public SeatingAssignmentService(SeatingAssignmentRepository seatingAssignmentRepository,
+                                     WeddingTableRepository weddingTableRepository) {
         this.seatingAssignmentRepository = seatingAssignmentRepository;
+        this.weddingTableRepository = weddingTableRepository;
     }
 
     public SeatingAssignment createSeatingAssignment(SeatingAssignment seatingAssignment) {
         Long tableId = seatingAssignment.getTable().getId();
         Integer seatNumber = seatingAssignment.getSeatNumber();
-        Integer tableCapacity = seatingAssignment.getTable().getCapacity();
+        WeddingTable table = weddingTableRepository.findById(tableId)
+                .orElseThrow(() -> new RuntimeException("Table not found with id: " + tableId));
+        Integer tableCapacity = table.getCapacity();
         Long seatsTaken = seatingAssignmentRepository.countByTableId(tableId);
         if (tableCapacity<=seatsTaken) {
             throw new BusinessException("table " + tableId + " is full");
@@ -51,7 +58,9 @@ public class SeatingAssignmentService {
 
             Long tableId = updatedSeatingAssignment.getTable().getId();
             Integer seatNumber = updatedSeatingAssignment.getSeatNumber();
-            Integer tableCapacity = updatedSeatingAssignment.getTable().getCapacity();
+            WeddingTable table = weddingTableRepository.findById(tableId)
+                    .orElseThrow(() -> new RuntimeException("Table not found with id: " + tableId));
+            Integer tableCapacity = table.getCapacity();
             Long seatsTaken = seatingAssignmentRepository.countByTableIdAndIdNot(tableId, id);
 
             if (tableCapacity <= seatsTaken) {

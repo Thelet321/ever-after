@@ -3,6 +3,8 @@ package com.theeverafter.repository;
 import com.theeverafter.model.ShoppingItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
 /**
  * Without this interface, saving/reading an entity from the database would require writing raw JDBC
  * by hand: open a Connection, write the SQL string manually, execute it, map every returned row back
@@ -16,4 +18,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * is enough - Spring parses the method name itself and builds the SQL automatically.
  */
 public interface ShoppingItemRepository extends JpaRepository<ShoppingItem, Long> {
+    List<ShoppingItem> findByEventId(Long eventId);
 }
