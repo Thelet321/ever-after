@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Version;
 
 @Entity
 @Table(name = "SeatingAssignments")
@@ -39,4 +40,13 @@ public class SeatingAssignment {
     private WeddingTable table;
 
     private Integer seatNumber;
+
+    // Optimistic locking: Hibernate stamps every UPDATE with "WHERE id=? AND version=?" and bumps
+    // this number by 1 each time. If two people load the same row, then both try to save their own
+    // change, the second save's WHERE clause no longer matches (the version already moved on) - zero
+    // rows get updated, and Hibernate throws OptimisticLockException instead of silently overwriting
+    // the first person's change. This matters here because two people (e.g. the couple, on two
+    // different laptops) could try to assign a seat around the same table at the same moment.
+    @Version
+    private Integer version;
 }
