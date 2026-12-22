@@ -4,6 +4,7 @@ import com.theeverafter.model.ShoppingItem;
 import com.theeverafter.repository.ShoppingItemRepository;
 import com.theeverafter.repository.WeddingEventRepository;
 import org.springframework.stereotype.Service;
+import com.theeverafter.model.WeddingEvent;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -32,16 +33,14 @@ public class BudgetService {
     }
 
     public boolean isOverBudget(Long eventId) {
-        // TODO:
-        //   - load the WeddingEvent itself via weddingEventRepository.findById(eventId) (it already
-        //     exists - look at how getSeatingAssignmentById/getGuestById throw if missing)
-        //   - get its getBudgetTotal()
-        //   - get the total spent so far via getTotalSpent(eventId) (the method right above - you can
-        //     call another method of the same class directly, no repository needed for that part)
-        //   - BigDecimal has no "<", ">", "==" - compare with .compareTo(...) instead:
-        //     totalSpent.compareTo(budgetTotal) returns a negative number if totalSpent is smaller,
-        //     0 if equal, positive if bigger
-        //   - return true if totalSpent is greater than budgetTotal
+        WeddingEvent wed  = weddingEventRepository.findById(eventId) 
+        .orElseThrow(() -> new RuntimeException("Event not found with id: " + eventId));
+
+        BigDecimal totalBudg = wed.getBudgetTotal();
+        BigDecimal totalSpent = getTotalSpent(eventId);
+        if(totalSpent.compareTo(totalBudg ) > 0){
+            return true;
+        }
         return false;
     }
 }
