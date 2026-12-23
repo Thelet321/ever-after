@@ -20,6 +20,8 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// The wedding itself - date, venue, invitation text and total budget. Everything else (guests,
+// tables, vendors...) belongs to one WeddingEvent.
 public class WeddingEvent {
     // event id
     @Id

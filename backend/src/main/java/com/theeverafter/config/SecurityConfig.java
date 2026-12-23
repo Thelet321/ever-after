@@ -12,6 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
+    // Temporarily allows every request through, with no login check at all.
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http

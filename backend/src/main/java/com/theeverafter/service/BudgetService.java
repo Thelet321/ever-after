@@ -12,6 +12,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+// Computes budget numbers for an event from its ShoppingItem rows - nothing is stored here,
+// every method recalculates from the current data each time it's called.
 @Service
 public class BudgetService {
 
@@ -23,6 +25,7 @@ public class BudgetService {
         this.shoppingItemRepository = shoppingItemRepository;
     }
 
+    // Adds up the cost of every shopping item for one event (actual cost if it's known, else the estimate).
     public BigDecimal getTotalSpent(Long eventId) {
         List<ShoppingItem> items = shoppingItemRepository.findByEventId(eventId);
         BigDecimal total = BigDecimal.ZERO;
@@ -32,6 +35,7 @@ public class BudgetService {
         return total;
     }
 
+    // Checks whether total spending on an event has passed its budgetTotal.
     public boolean isOverBudget(Long eventId) {
         Optional<WeddingEvent> result = weddingEventRepository.findById(eventId);
         if (result.isEmpty()) {
@@ -47,6 +51,7 @@ public class BudgetService {
         return false;
     }
 
+    // Groups an event's shopping items by category and sums the cost within each category.
     public Map<String, BigDecimal> getCategoryBreakdown(Long eventId) {
         List<ShoppingItem> items = shoppingItemRepository.findByEventId(eventId);
         Map<String, BigDecimal> breakdown = new HashMap<>();
@@ -59,6 +64,8 @@ public class BudgetService {
         return breakdown;
     }
 
+    // Picks which cost to use for one item: the actual cost once it's known, otherwise the estimate,
+    // otherwise zero.
     private BigDecimal getEffectiveCost(ShoppingItem item) {
         BigDecimal cost = item.getActualCost() != null ? item.getActualCost() : item.getEstimatedCost();
         return cost != null ? cost : BigDecimal.ZERO;

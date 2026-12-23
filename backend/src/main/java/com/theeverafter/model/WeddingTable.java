@@ -18,6 +18,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// One seating table at the venue - a name and how many seats (capacity) it has.
 public class WeddingTable {
 
     @Id

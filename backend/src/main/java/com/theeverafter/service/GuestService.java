@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Plain CRUD for Guest - RSVP validation and the JMS notification trigger are planned but not built yet.
 @Service
 public class GuestService {
 
@@ -16,10 +17,12 @@ public class GuestService {
         this.guestRepository = guestRepository;
     }
 
+    // Saves a new guest to the database.
     public Guest createGuest(Guest guest) {
         return guestRepository.save(guest);
     }
 
+    // Finds one guest by id, or throws if it doesn't exist.
     public Guest getGuestById(Long id) {
         Optional<Guest> result = guestRepository.findById(id);
         if (result.isEmpty()) {
@@ -28,10 +31,12 @@ public class GuestService {
         return result.get();
     }
 
+    // Returns every guest in the database.
     public List<Guest> getAllGuests() {
         return guestRepository.findAll();
     }
 
+    // Updates only the fields that were actually provided, leaving the rest of the guest untouched.
     public Guest updateGuest(Long id, Guest updatedGuest) {
         Guest existingGuest = getGuestById(id);
         if (updatedGuest.getFirstName() != null) {
@@ -55,6 +60,7 @@ public class GuestService {
         return guestRepository.save(existingGuest);
     }
 
+    // Deletes a guest by id.
     public void deleteGuest(Long id) {
         guestRepository.deleteById(id);
     }

@@ -19,6 +19,8 @@ import jakarta.persistence.JoinColumn;
 @NoArgsConstructor
 @AllArgsConstructor
 
+// One invited guest. plusOnes counts their extra guests - each plus one gets its own
+// SeatingAssignment row later, but they don't get their own Guest row.
 public class Guest {
     // guest id
     @Id

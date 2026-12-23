@@ -23,6 +23,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class EverAfterBackendApplication {
 
+	// Starts the embedded server and the embedded Artemis broker.
 	public static void main(String[] args) {
 		SpringApplication.run(EverAfterBackendApplication.class, args);
 	}

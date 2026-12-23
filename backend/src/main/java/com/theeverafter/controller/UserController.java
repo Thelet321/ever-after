@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+// REST endpoints for User, under /api/users.
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -23,26 +24,31 @@ public class UserController {
         this.userService = userService;
     }
 
+    // POST /api/users - creates a new user.
     @PostMapping
     public User createUser(@RequestBody User user) {
         return userService.createUser(user);
     }
 
+    // GET /api/users/{id} - returns one user.
     @GetMapping("/{id}")
     public User getUserById(@PathVariable Long id) {
         return userService.getUserById(id);
     }
 
+    // GET /api/users - returns every user.
     @GetMapping
     public List<User> getAllUsers() {
         return userService.getAllUsers();
     }
 
+    // PUT /api/users/{id} - updates a user.
     @PutMapping("/{id}")
     public User updateUser(@PathVariable Long id, @RequestBody User user) {
         return userService.updateUser(id, user);
     }
 
+    // DELETE /api/users/{id} - deletes a user.
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);

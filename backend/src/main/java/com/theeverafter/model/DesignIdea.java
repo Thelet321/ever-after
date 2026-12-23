@@ -18,6 +18,7 @@ import jakarta.persistence.JoinColumn;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// A decor/design note for the event (e.g. flowers, lighting) - category, title and free-text notes.
 public class DesignIdea {
 
     // design idea id

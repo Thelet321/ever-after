@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+// REST endpoints for WeddingTable, under /api/tables.
 @RestController
 @RequestMapping("/api/tables")
 public class WeddingTableController {
@@ -23,26 +24,31 @@ public class WeddingTableController {
         this.weddingTableService = weddingTableService;
     }
 
+    // POST /api/tables - creates a new table.
     @PostMapping
     public WeddingTable createWeddingTable(@RequestBody WeddingTable weddingTable) {
         return weddingTableService.createWeddingTable(weddingTable);
     }
 
+    // GET /api/tables/{id} - returns one table.
     @GetMapping("/{id}")
     public WeddingTable getWeddingTableById(@PathVariable Long id) {
         return weddingTableService.getWeddingTableById(id);
     }
 
+    // GET /api/tables - returns every table.
     @GetMapping
     public List<WeddingTable> getAllWeddingTables() {
         return weddingTableService.getAllWeddingTables();
     }
 
+    // PUT /api/tables/{id} - updates a table.
     @PutMapping("/{id}")
     public WeddingTable updateWeddingTable(@PathVariable Long id, @RequestBody WeddingTable weddingTable) {
         return weddingTableService.updateWeddingTable(id, weddingTable);
     }
 
+    // DELETE /api/tables/{id} - deletes a table.
     @DeleteMapping("/{id}")
     public void deleteWeddingTable(@PathVariable Long id) {
         weddingTableService.deleteWeddingTable(id);

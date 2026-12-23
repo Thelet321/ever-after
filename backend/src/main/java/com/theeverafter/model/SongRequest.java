@@ -18,6 +18,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// A song a guest asked to be played - title, artist and an approve/reject status.
 public class SongRequest {
 
     @Id

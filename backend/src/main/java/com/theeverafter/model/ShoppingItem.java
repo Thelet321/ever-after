@@ -20,6 +20,8 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 
+// One line in the wedding shopping/budget list - a category, an estimated cost and (once bought) an
+// actual cost. BudgetService reads these to total spending and check against the event's budget.
 public class ShoppingItem {
     // shopping item id
     @Id

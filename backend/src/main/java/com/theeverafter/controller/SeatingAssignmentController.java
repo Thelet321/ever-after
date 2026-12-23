@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+// REST endpoints for SeatingAssignment, under /api/seating-assignments.
 @RestController
 @RequestMapping("/api/seating-assignments")
 public class SeatingAssignmentController {
@@ -23,26 +24,31 @@ public class SeatingAssignmentController {
         this.seatingAssignmentService = seatingAssignmentService;
     }
 
+    // POST /api/seating-assignments - seats a guest at a table (runs the capacity/conflict checks).
     @PostMapping
     public SeatingAssignment createSeatingAssignment(@RequestBody SeatingAssignment seatingAssignment) {
         return seatingAssignmentService.createSeatingAssignment(seatingAssignment);
     }
 
+    // GET /api/seating-assignments/{id} - returns one seating assignment.
     @GetMapping("/{id}")
     public SeatingAssignment getSeatingAssignmentById(@PathVariable Long id) {
         return seatingAssignmentService.getSeatingAssignmentById(id);
     }
 
+    // GET /api/seating-assignments - returns every seating assignment.
     @GetMapping
     public List<SeatingAssignment> getAllSeatingAssignments() {
         return seatingAssignmentService.getAllSeatingAssignments();
     }
 
+    // PUT /api/seating-assignments/{id} - updates a seating assignment.
     @PutMapping("/{id}")
     public SeatingAssignment updateSeatingAssignment(@PathVariable Long id, @RequestBody SeatingAssignment seatingAssignment) {
         return seatingAssignmentService.updateSeatingAssignment(id, seatingAssignment);
     }
 
+    // DELETE /api/seating-assignments/{id} - deletes a seating assignment.
     @DeleteMapping("/{id}")
     public void deleteSeatingAssignment(@PathVariable Long id) {
         seatingAssignmentService.deleteSeatingAssignment(id);

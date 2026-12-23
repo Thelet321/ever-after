@@ -8,9 +8,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.HashMap;
 import java.util.Map;
 
+// Catches exceptions thrown anywhere in the app and turns them into a proper JSON error response,
+// instead of a generic server error page.
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    // Turns a BusinessException (a rule violation, e.g. table full) into a 409 Conflict response.
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<Map<String, String>> handleBusinessException(BusinessException exception) {
         Map<String, String> body = new HashMap<>();

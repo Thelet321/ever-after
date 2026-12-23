@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Plain CRUD for WeddingTable - no extra rules here (capacity/seat checks live in SeatingAssignmentService).
 @Service
 public class WeddingTableService {
 
@@ -16,10 +17,12 @@ public class WeddingTableService {
         this.weddingTableRepository = weddingTableRepository;
     }
 
+    // Saves a new table to the database.
     public WeddingTable createWeddingTable(WeddingTable weddingTable) {
         return weddingTableRepository.save(weddingTable);
     }
 
+    // Finds one table by id, or throws if it doesn't exist.
     public WeddingTable getWeddingTableById(Long id) {
         Optional<WeddingTable> result = weddingTableRepository.findById(id);
         if (result.isEmpty()) {
@@ -28,10 +31,12 @@ public class WeddingTableService {
         return result.get();
     }
 
+    // Returns every table in the database.
     public List<WeddingTable> getAllWeddingTables() {
         return weddingTableRepository.findAll();
     }
 
+    // Updates only the fields that were actually provided, leaving the rest of the table untouched.
     public WeddingTable updateWeddingTable(Long id, WeddingTable updatedWeddingTable) {
         WeddingTable existingWeddingTable = getWeddingTableById(id);
         if (updatedWeddingTable.getEvent() != null) {
@@ -46,6 +51,7 @@ public class WeddingTableService {
         return weddingTableRepository.save(existingWeddingTable);
     }
 
+    // Deletes a table by id.
     public void deleteWeddingTable(Long id) {
         weddingTableRepository.deleteById(id);
     }

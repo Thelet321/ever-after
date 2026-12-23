@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Plain CRUD for Vendor - contract/price status logic is planned but not built yet.
 @Service
 public class VendorService {
 
@@ -16,10 +17,12 @@ public class VendorService {
         this.vendorRepository = vendorRepository;
     }
 
+    // Saves a new vendor to the database.
     public Vendor createVendor(Vendor vendor) {
         return vendorRepository.save(vendor);
     }
 
+    // Finds one vendor by id, or throws if it doesn't exist.
     public Vendor getVendorById(Long id) {
         Optional<Vendor> result = vendorRepository.findById(id);
         if (result.isEmpty()) {
@@ -28,10 +31,12 @@ public class VendorService {
         return result.get();
     }
 
+    // Returns every vendor in the database.
     public List<Vendor> getAllVendors() {
         return vendorRepository.findAll();
     }
 
+    // Updates only the fields that were actually provided, leaving the rest of the vendor untouched.
     public Vendor updateVendor(Long id, Vendor updatedVendor) {
         Vendor existingVendor = getVendorById(id);
         if (updatedVendor.getEvent() != null) {
@@ -55,6 +60,7 @@ public class VendorService {
         return vendorRepository.save(existingVendor);
     }
 
+    // Deletes a vendor by id.
     public void deleteVendor(Long id) {
         vendorRepository.deleteById(id);
     }

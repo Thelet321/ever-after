@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Plain CRUD for SongRequest - approve/reject logic is planned but not built yet.
 @Service
 public class SongRequestService {
 
@@ -16,10 +17,12 @@ public class SongRequestService {
         this.songRequestRepository = songRequestRepository;
     }
 
+    // Saves a new song request to the database.
     public SongRequest createSongRequest(SongRequest songRequest) {
         return songRequestRepository.save(songRequest);
     }
 
+    // Finds one song request by id, or throws if it doesn't exist.
     public SongRequest getSongRequestById(Long id) {
         Optional<SongRequest> result = songRequestRepository.findById(id);
         if (result.isEmpty()) {
@@ -28,10 +31,12 @@ public class SongRequestService {
         return result.get();
     }
 
+    // Returns every song request in the database.
     public List<SongRequest> getAllSongRequests() {
         return songRequestRepository.findAll();
     }
 
+    // Updates only the fields that were actually provided, leaving the rest of the request untouched.
     public SongRequest updateSongRequest(Long id, SongRequest updatedSongRequest) {
         SongRequest existingSongRequest = getSongRequestById(id);
         if (updatedSongRequest.getEvent() != null) {
@@ -52,6 +57,7 @@ public class SongRequestService {
         return songRequestRepository.save(existingSongRequest);
     }
 
+    // Deletes a song request by id.
     public void deleteSongRequest(Long id) {
         songRequestRepository.deleteById(id);
     }

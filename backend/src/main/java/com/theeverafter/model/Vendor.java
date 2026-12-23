@@ -19,6 +19,7 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// A supplier booked for the wedding (photographer, caterer, etc.) - category, contact, status and price.
 public class Vendor {
 
     @Id

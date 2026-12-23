@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Plain CRUD for DesignIdea - no extra rules here.
 @Service
 public class DesignIdeaService {
 
@@ -16,10 +17,12 @@ public class DesignIdeaService {
         this.designIdeaRepository = designIdeaRepository;
     }
 
+    // Saves a new design idea to the database.
     public DesignIdea createDesignIdea(DesignIdea designIdea) {
         return designIdeaRepository.save(designIdea);
     }
 
+    // Finds one design idea by id, or throws if it doesn't exist.
     public DesignIdea getDesignIdeaById(Long id) {
         Optional<DesignIdea> result = designIdeaRepository.findById(id);
         if (result.isEmpty()) {
@@ -28,10 +31,12 @@ public class DesignIdeaService {
         return result.get();
     }
 
+    // Returns every design idea in the database.
     public List<DesignIdea> getAllDesignIdeas() {
         return designIdeaRepository.findAll();
     }
 
+    // Updates only the fields that were actually provided, leaving the rest of the idea untouched.
     public DesignIdea updateDesignIdea(Long id, DesignIdea updatedDesignIdea) {
         DesignIdea existingDesignIdea = getDesignIdeaById(id);
         if (updatedDesignIdea.getEvent() != null) {
@@ -49,6 +54,7 @@ public class DesignIdeaService {
         return designIdeaRepository.save(existingDesignIdea);
     }
 
+    // Deletes a design idea by id.
     public void deleteDesignIdea(Long id) {
         designIdeaRepository.deleteById(id);
     }

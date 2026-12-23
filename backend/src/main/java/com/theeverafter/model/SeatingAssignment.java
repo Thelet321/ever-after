@@ -20,6 +20,7 @@ import jakarta.persistence.Version;
 @NoArgsConstructor
 @AllArgsConstructor
 
+// Assigns one guest (or one of their plus ones) to one seat at one table.
 public class SeatingAssignment {
     // seating assignment id
     @Id

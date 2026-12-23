@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Plain CRUD for WeddingEvent - no extra rules here.
 @Service
 public class WeddingEventService {
 
@@ -16,10 +17,12 @@ public class WeddingEventService {
         this.weddingEventRepository = weddingEventRepository;
     }
 
+    // Saves a new wedding event to the database.
     public WeddingEvent createWeddingEvent(WeddingEvent weddingEvent) {
         return weddingEventRepository.save(weddingEvent);
     }
 
+    // Finds one wedding event by id, or throws if it doesn't exist.
     public WeddingEvent getWeddingEventById(Long id) {
         Optional<WeddingEvent> result = weddingEventRepository.findById(id);
         if (result.isEmpty()) {
@@ -28,10 +31,12 @@ public class WeddingEventService {
         return result.get();
     }
 
+    // Returns every wedding event in the database.
     public List<WeddingEvent> getAllWeddingEvents() {
         return weddingEventRepository.findAll();
     }
 
+    // Updates only the fields that were actually provided, leaving the rest of the event untouched.
     public WeddingEvent updateWeddingEvent(Long id, WeddingEvent updatedWeddingEvent) {
         WeddingEvent existingWeddingEvent = getWeddingEventById(id);
         if (updatedWeddingEvent.getOwner() != null) {
@@ -52,6 +57,7 @@ public class WeddingEventService {
         return weddingEventRepository.save(existingWeddingEvent);
     }
 
+    // Deletes a wedding event by id.
     public void deleteWeddingEvent(Long id) {
         weddingEventRepository.deleteById(id);
     }

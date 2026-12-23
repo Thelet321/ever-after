@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Seats guests at tables, and enforces the two rules a plain save wouldn't check on its own:
+// a table can't take more guests than its capacity, and one seat can't be given to two guests.
 @Service
 public class SeatingAssignmentService {
 
@@ -22,6 +24,7 @@ public class SeatingAssignmentService {
         this.weddingTableRepository = weddingTableRepository;
     }
 
+    // Seats a guest at a table, after checking the table has room and the seat isn't already taken.
     public SeatingAssignment createSeatingAssignment(SeatingAssignment seatingAssignment) {
         Long tableId = seatingAssignment.getTable().getId();
         Integer seatNumber = seatingAssignment.getSeatNumber();
@@ -41,6 +44,7 @@ public class SeatingAssignmentService {
         return seatingAssignmentRepository.save(seatingAssignment);
     }
 
+    // Finds one seating assignment by id, or throws if it doesn't exist.
     public SeatingAssignment getSeatingAssignmentById(Long id) {
         Optional<SeatingAssignment> result = seatingAssignmentRepository.findById(id);
         if (result.isEmpty()) {
@@ -49,10 +53,13 @@ public class SeatingAssignmentService {
         return result.get();
     }
 
+    // Returns every seating assignment in the database.
     public List<SeatingAssignment> getAllSeatingAssignments() {
         return seatingAssignmentRepository.findAll();
     }
 
+    // Updates a seating assignment. If the table or seat is being changed, re-runs the same
+    // capacity/conflict checks as createSeatingAssignment, excluding this row's own current seat.
     public SeatingAssignment updateSeatingAssignment(Long id, SeatingAssignment updatedSeatingAssignment) {
         SeatingAssignment existingSeatingAssignment = getSeatingAssignmentById(id);
         if (updatedSeatingAssignment.getGuest() != null) {
@@ -86,6 +93,7 @@ public class SeatingAssignmentService {
         return seatingAssignmentRepository.save(existingSeatingAssignment);
     }
 
+    // Deletes a seating assignment by id.
     public void deleteSeatingAssignment(Long id) {
         seatingAssignmentRepository.deleteById(id);
     }

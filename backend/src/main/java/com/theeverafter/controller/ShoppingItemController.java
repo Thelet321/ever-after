@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+// REST endpoints for ShoppingItem, under /api/shopping-items.
 @RestController
 @RequestMapping("/api/shopping-items")
 public class ShoppingItemController {
@@ -23,26 +24,31 @@ public class ShoppingItemController {
         this.shoppingItemService = shoppingItemService;
     }
 
+    // POST /api/shopping-items - creates a new shopping item.
     @PostMapping
     public ShoppingItem createShoppingItem(@RequestBody ShoppingItem shoppingItem) {
         return shoppingItemService.createShoppingItem(shoppingItem);
     }
 
+    // GET /api/shopping-items/{id} - returns one shopping item.
     @GetMapping("/{id}")
     public ShoppingItem getShoppingItemById(@PathVariable Long id) {
         return shoppingItemService.getShoppingItemById(id);
     }
 
+    // GET /api/shopping-items - returns every shopping item.
     @GetMapping
     public List<ShoppingItem> getAllShoppingItems() {
         return shoppingItemService.getAllShoppingItems();
     }
 
+    // PUT /api/shopping-items/{id} - updates a shopping item.
     @PutMapping("/{id}")
     public ShoppingItem updateShoppingItem(@PathVariable Long id, @RequestBody ShoppingItem shoppingItem) {
         return shoppingItemService.updateShoppingItem(id, shoppingItem);
     }
 
+    // DELETE /api/shopping-items/{id} - deletes a shopping item.
     @DeleteMapping("/{id}")
     public void deleteShoppingItem(@PathVariable Long id) {
         shoppingItemService.deleteShoppingItem(id);

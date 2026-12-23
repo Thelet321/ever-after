@@ -16,6 +16,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// A login account - either the couple (role "admin") or a guest-side user (role "guest").
 public class User {
 
     // user id
