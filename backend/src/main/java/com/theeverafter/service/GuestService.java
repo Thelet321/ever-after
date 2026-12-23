@@ -5,6 +5,7 @@ import com.theeverafter.repository.GuestRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class GuestService {
@@ -20,8 +21,11 @@ public class GuestService {
     }
 
     public Guest getGuestById(Long id) {
-        return guestRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Guest not found with id: " + id));
+        Optional<Guest> result = guestRepository.findById(id);
+        if (result.isEmpty()) {
+            throw new RuntimeException("Guest not found with id: " + id);
+        }
+        return result.get();
     }
 
     public List<Guest> getAllGuests() {

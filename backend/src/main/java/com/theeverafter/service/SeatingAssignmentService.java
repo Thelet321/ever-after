@@ -8,6 +8,7 @@ import com.theeverafter.repository.WeddingTableRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SeatingAssignmentService {
@@ -24,8 +25,11 @@ public class SeatingAssignmentService {
     public SeatingAssignment createSeatingAssignment(SeatingAssignment seatingAssignment) {
         Long tableId = seatingAssignment.getTable().getId();
         Integer seatNumber = seatingAssignment.getSeatNumber();
-        WeddingTable table = weddingTableRepository.findById(tableId)
-                .orElseThrow(() -> new RuntimeException("Table not found with id: " + tableId));
+        Optional<WeddingTable> tableResult = weddingTableRepository.findById(tableId);
+        if (tableResult.isEmpty()) {
+            throw new RuntimeException("Table not found with id: " + tableId);
+        }
+        WeddingTable table = tableResult.get();
         Integer tableCapacity = table.getCapacity();
         Long seatsTaken = seatingAssignmentRepository.countByTableId(tableId);
         if (tableCapacity<=seatsTaken) {
@@ -38,8 +42,11 @@ public class SeatingAssignmentService {
     }
 
     public SeatingAssignment getSeatingAssignmentById(Long id) {
-        return seatingAssignmentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("SeatingAssignment not found with id: " + id));
+        Optional<SeatingAssignment> result = seatingAssignmentRepository.findById(id);
+        if (result.isEmpty()) {
+            throw new RuntimeException("SeatingAssignment not found with id: " + id);
+        }
+        return result.get();
     }
 
     public List<SeatingAssignment> getAllSeatingAssignments() {
@@ -58,8 +65,11 @@ public class SeatingAssignmentService {
 
             Long tableId = updatedSeatingAssignment.getTable().getId();
             Integer seatNumber = updatedSeatingAssignment.getSeatNumber();
-            WeddingTable table = weddingTableRepository.findById(tableId)
-                    .orElseThrow(() -> new RuntimeException("Table not found with id: " + tableId));
+            Optional<WeddingTable> tableResult = weddingTableRepository.findById(tableId);
+            if (tableResult.isEmpty()) {
+                throw new RuntimeException("Table not found with id: " + tableId);
+            }
+            WeddingTable table = tableResult.get();
             Integer tableCapacity = table.getCapacity();
             Long seatsTaken = seatingAssignmentRepository.countByTableIdAndIdNot(tableId, id);
 

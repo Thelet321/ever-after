@@ -5,6 +5,7 @@ import com.theeverafter.repository.ShoppingItemRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ShoppingItemService {
@@ -20,8 +21,11 @@ public class ShoppingItemService {
     }
 
     public ShoppingItem getShoppingItemById(Long id) {
-        return shoppingItemRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("ShoppingItem not found with id: " + id));
+        Optional<ShoppingItem> result = shoppingItemRepository.findById(id);
+        if (result.isEmpty()) {
+            throw new RuntimeException("ShoppingItem not found with id: " + id);
+        }
+        return result.get();
     }
 
     public List<ShoppingItem> getAllShoppingItems() {

@@ -5,6 +5,7 @@ import com.theeverafter.repository.DesignIdeaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class DesignIdeaService {
@@ -20,8 +21,11 @@ public class DesignIdeaService {
     }
 
     public DesignIdea getDesignIdeaById(Long id) {
-        return designIdeaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("DesignIdea not found with id: " + id));
+        Optional<DesignIdea> result = designIdeaRepository.findById(id);
+        if (result.isEmpty()) {
+            throw new RuntimeException("DesignIdea not found with id: " + id);
+        }
+        return result.get();
     }
 
     public List<DesignIdea> getAllDesignIdeas() {

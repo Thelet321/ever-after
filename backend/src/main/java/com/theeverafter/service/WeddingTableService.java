@@ -5,6 +5,7 @@ import com.theeverafter.repository.WeddingTableRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class WeddingTableService {
@@ -20,8 +21,11 @@ public class WeddingTableService {
     }
 
     public WeddingTable getWeddingTableById(Long id) {
-        return weddingTableRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("WeddingTable not found with id: " + id));
+        Optional<WeddingTable> result = weddingTableRepository.findById(id);
+        if (result.isEmpty()) {
+            throw new RuntimeException("WeddingTable not found with id: " + id);
+        }
+        return result.get();
     }
 
     public List<WeddingTable> getAllWeddingTables() {

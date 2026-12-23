@@ -5,6 +5,7 @@ import com.theeverafter.repository.SongRequestRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SongRequestService {
@@ -20,8 +21,11 @@ public class SongRequestService {
     }
 
     public SongRequest getSongRequestById(Long id) {
-        return songRequestRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("SongRequest not found with id: " + id));
+        Optional<SongRequest> result = songRequestRepository.findById(id);
+        if (result.isEmpty()) {
+            throw new RuntimeException("SongRequest not found with id: " + id);
+        }
+        return result.get();
     }
 
     public List<SongRequest> getAllSongRequests() {

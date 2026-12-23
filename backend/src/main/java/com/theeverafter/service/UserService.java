@@ -5,6 +5,7 @@ import com.theeverafter.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -20,8 +21,11 @@ public class UserService {
     }
 
     public User getUserById(Long id) {
-        return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        Optional<User> result = userRepository.findById(id);
+        if (result.isEmpty()) {
+            throw new RuntimeException("User not found with id: " + id);
+        }
+        return result.get();
     }
 
     public List<User> getAllUsers() {
